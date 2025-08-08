@@ -14,14 +14,34 @@
   pip install -r requirements.txt
 
   # команда запуска сервиса с помощью uvicorn
-  uvicorn services.ml_service.main:app --host 0.0.0.0 --port 8000 --reload
+  uvicorn ml_service.main:app --host 0.0.0.0 --port 8000 --reload
   ```
 
   ### Пример curl-запроса к микросервису
 
-  ```bash
-  curl -X 'POST' \
-    'http://localhost:...' \
+```bash
+curl -X 'POST' \
+  'http://localhost:8000/predict' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "user_id": "uvicorn-123",
+    "model_params": {
+      "total_area": 70.0,
+      "living_area": 50.0,
+      "kitchen_area": 10.0,
+      "build_year": 2015,
+      "flats_count": 150,
+      "floors_total": 20,
+      "ceiling_height": 2.8,
+      "floor": 12,
+      "latitude": 55.80,
+      "longitude": 37.50,
+      "building_type_int": 4,
+      "has_elevator": 1,
+      "rooms": 3,
+      "studio": 0
+    }
+  }'
 ```
 
 
@@ -53,7 +73,7 @@ curl -X 'POST' \
   'http://localhost:8000/predict' \
   -H 'Content-Type: application/json' \
   -d '{
-    "user_id": "123",
+    "user_id": "docker-123",
     "model_params": {
       "total_area": 70.0,
       "living_area": 50.0,
@@ -88,7 +108,27 @@ docker compose up --build
 
 ```bash
 curl -X 'POST' \
-  'http://localhost:
+  'http://localhost:8000/predict' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "user_id": "compose-123",
+    "model_params": {
+      "total_area": 70.0,
+      "living_area": 50.0,
+      "kitchen_area": 10.0,
+      "build_year": 2015,
+      "flats_count": 150,
+      "floors_total": 20,
+      "ceiling_height": 2.8,
+      "floor": 12,
+      "latitude": 55.80,
+      "longitude": 37.50,
+      "building_type_int": 4,
+      "has_elevator": 1,
+      "rooms": 3,
+      "studio": 0
+    }
+  }'
 ```
 
 ## 4. Скрипт симуляции нагрузки
