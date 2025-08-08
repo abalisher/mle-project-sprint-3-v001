@@ -1,0 +1,42 @@
+services:
+  # Сервис №1: Ваше FastAPI-приложение
+  app:
+    build: .
+    container_name: realty_prediction_app
+    env_file:
+      - .env
+    volumes:
+      # Монтируем модели для возможности их "горячей" замены
+      - ./models:/app/models
+    ports:
+      # Пробрасываем порт 8000 с хоста на порт ${APP_PORT} в контейнере
+      - "8000:${APP_PORT}"
+    restart: always
+
+  # Сервис №2: Prometheus для сбора метрик
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    volumes:
+      # Монтируем наш кастомный конфиг
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    restart: always
+    # Указываем, что Prometheus должен запускаться после нашего приложения
+    depends_on:
+      - app
+
+  # Сервис №3: Grafana для визуализации метрик
+  grafana:
+    image: grafana/grafana-oss
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    restart: always
+    # Передаем переменные окружения для установки логина и пароля администратора
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASS}
+    depends_on:
+      - prometheus

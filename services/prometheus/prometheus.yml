@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s # Как часто собирать метрики с целей
+
+scrape_configs:
+  - job_name: 'fastapi_app'
+    # Эта задача собирает метрики из вашего FastAPI-приложения
+    static_configs:
+      - targets: ['app:8000'] # 'app' - это имя сервиса из docker-compose.yaml, а 8000 - порт внутри контейнера

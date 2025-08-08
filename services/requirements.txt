@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+scikit-learn==1.4.1.post1
+joblib
+pandas
+python-dotenv
+catboost==1.2.2
+prometheus-fastapi-instrumentator
+requests
